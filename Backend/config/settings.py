@@ -20,6 +20,8 @@ DEBUG = os.getenv('DEBUG', 'False').lower() in ('true', '1', 't')
 
 allowed_hosts_str = os.getenv('ALLOWED_HOSTS', '*')
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_str.split(',') if h.strip()] or ['*']
+if 'kaya-django.onrender.com' not in ALLOWED_HOSTS and '*' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('kaya-django.onrender.com')
 
 # Application definition
 INSTALLED_APPS = [
@@ -144,6 +146,7 @@ APPEND_SLASH = False
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOWED_ORIGINS = [
+    'https://kaya-django.onrender.com',
     'https://kaya-9wta.onrender.com',
     'http://localhost:5173',
     'http://localhost:5000',
@@ -156,6 +159,7 @@ if client_url and client_url not in CORS_ALLOWED_ORIGINS:
 
 # CSRF Trusted Origins (required for Render HTTPS POST requests)
 CSRF_TRUSTED_ORIGINS = [
+    'https://kaya-django.onrender.com',
     'https://*.onrender.com',
     'http://localhost:5000',
     'http://127.0.0.1:5000',

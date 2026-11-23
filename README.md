@@ -1,11 +1,14 @@
 # 🏺 KAYA — Online Personalized Home Décor Store (Django Templates + SQLite)
 
+[![Live Demo](https://img.shields.io/badge/Render-Live_Demo-46E3B7?style=flat-square&logo=render&logoColor=white)](https://kaya-django.onrender.com/)
 [![Python](https://img.shields.io/badge/Python-v3.12+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![Django](https://img.shields.io/badge/Django-v5.x-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
 [![Django Templates](https://img.shields.io/badge/Frontend-Django_Templates-0c4b33?style=flat-square&logo=django&logoColor=white)](https://docs.djangoproject.com/en/stable/topics/templates/)
 [![Django REST Framework](https://img.shields.io/badge/DRF-v3.15-A30000?style=flat-square)](https://www.django-rest-framework.org/)
 [![SQLite](https://img.shields.io/badge/SQLite-v3.x-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3.x-38bdf8.svg?style=flat-square&logo=tailwind-css)](https://tailwindcss.com)
+
+> 🌐 **Live Website:** [https://kaya-django.onrender.com/](https://kaya-django.onrender.com/)
 
 **KAYA** is an artisanal personalized home décor platform. 100% of the luxury aesthetic, 3D interactive customization studio, AI Wall Art Spec generator, Brevo OTP authentication, and customer/admin workflows are natively rendered via **Django Templates (HTML5 + DTL + Vanilla JS)** and backed by a modern **Python Django REST Framework** backend and a **SQLite** database.
 
