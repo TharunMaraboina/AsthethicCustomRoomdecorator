@@ -1,25 +1,5 @@
 # ==========================================================
-# STAGE 1: Build Vite + React Frontend
-# ==========================================================
-FROM node:20-slim AS frontend-build
-
-WORKDIR /app/Frontend
-
-# Copy frontend dependency specifications
-COPY Frontend/package*.json ./
-
-# Install frontend dependencies cleanly
-RUN npm ci
-
-# Copy frontend source files
-COPY Frontend/ ./
-
-# Compile production React bundle to /app/Frontend/dist
-RUN npm run build
-
-
-# ==========================================================
-# STAGE 2: Production Python / Django Backend & Asset Server
+# Production Python / Django Backend & Template Server
 # ==========================================================
 FROM python:3.12-slim AS production
 
@@ -41,20 +21,17 @@ ENV PYTHONUNBUFFERED=1 \
 COPY Backend/requirements.txt ./Backend/
 RUN pip install --no-cache-dir -r ./Backend/requirements.txt
 
-# Copy Backend source code and initial SQLite database
+# Copy Backend source code, static assets, templates and database
 COPY Backend/ ./Backend/
-
-# Copy compiled frontend from builder stage
-COPY --from=frontend-build /app/Frontend/dist ./Frontend/dist
 
 # Ensure entrypoint is executable
 RUN chmod +x ./Backend/entrypoint.sh
 
-# Render assigns and exposes PORT dynamically
+# Render / Cloud port
 EXPOSE 10000
 
 # Set working directory to Backend
 WORKDIR /app/Backend
 
-# Run entrypoint script
+# Run entrypoint script (migrations + collectstatic + gunicorn)
 CMD ["./entrypoint.sh"]

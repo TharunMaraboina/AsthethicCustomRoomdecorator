@@ -5,10 +5,8 @@
     "type": "module",
     "scripts": {
         "start": "python Backend/manage.py runserver 0.0.0.0:5000",
-        "dev": "node run-dev.js",
+        "dev": "python Backend/manage.py runserver 0.0.0.0:5000",
         "server": "python Backend/manage.py runserver 0.0.0.0:5000",
-        "client": "npm run dev --prefix Frontend",
-        "build": "npm run build --prefix Frontend",
         "migrate": "python Backend/manage.py migrate",
         "test:api": "python Backend/scripts/verify_all_endpoints.py"
     }

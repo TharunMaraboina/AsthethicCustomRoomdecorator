@@ -86,6 +86,7 @@ def _do_create_order(request):
 
         return Response({
             'status': 'placed',
+            'success': True,
             'order_id': o_id,
             'order_number': order.order_number,
             'data': order.to_dict(),
@@ -197,6 +198,7 @@ def cart_checkout(request):
 
         return Response({
             'status': 'placed',
+            'success': True,
             'order_id': o_id,
             'order_number': order.order_number,
             'data': order.to_dict(),

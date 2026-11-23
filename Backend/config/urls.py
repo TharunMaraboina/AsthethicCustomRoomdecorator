@@ -19,27 +19,6 @@ def api_404(request, path=''):
         'message': f"API endpoint '{request.method} {request.path}' not found"
     }, status=404)
 
-def spa_fallback(request, path=''):
-    dist_dir = settings.FRONTEND_DIST_DIR
-    if not dist_dir.exists():
-        return HttpResponse('KaYa Luxury Furniture & Spatial Architecture API is running. (Frontend dist not detected)', content_type='text/plain')
-
-    # If asking for a file inside dist (e.g. assets/*, favicon.ico, images/*)
-    target_file = dist_dir / path.lstrip('/')
-    if path and target_file.is_file():
-        content_type, _ = mimetypes.guess_type(str(target_file))
-        content_type = content_type or 'application/octet-stream'
-        with open(target_file, 'rb') as f:
-            return HttpResponse(f.read(), content_type=content_type)
-
-    # Otherwise return index.html for React client-side routing
-    index_file = dist_dir / 'index.html'
-    if index_file.exists():
-        with open(index_file, 'rb') as f:
-            return HttpResponse(f.read(), content_type='text/html')
-
-    return HttpResponse('Frontend index.html not found.', status=404)
-
 urlpatterns = [
     # Health check
     re_path(r'^api/health/?$', health_check, name='api-health'),
@@ -55,9 +34,14 @@ urlpatterns = [
     # Any unmatched /api/* returns JSON 404
     re_path(r'^api/(?P<path>.*)$', api_404),
 
+    # Static & direct asset serving
+    re_path(r'^static/(?P<path>.*)$', serve, {'document_root': settings.BASE_DIR / 'static'}),
+    re_path(r'^images/(?P<path>.*)$', serve, {'document_root': settings.BASE_DIR / 'static' / 'images'}),
+    re_path(r'^favicon\.ico$', serve, {'document_root': settings.BASE_DIR / 'static', 'path': 'favicon.ico'}),
+
     # Media / uploads serving
     re_path(r'^uploads/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
 
-    # SPA Frontend fallback for all other routes
-    re_path(r'^(?P<path>.*)$', spa_fallback),
+    # Frontend Django Template Pages
+    path('', include('apps.frontend.urls')),
 ]

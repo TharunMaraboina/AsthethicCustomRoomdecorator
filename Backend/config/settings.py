@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'apps.designs',
     'apps.ai_services',
     'apps.admin_panel',
+    'apps.frontend',
 ]
 
 MIDDLEWARE = [
@@ -126,11 +127,13 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 MEDIA_URL = '/uploads/'
 MEDIA_ROOT = BASE_DIR / 'uploads'
 
-# Frontend Dist Location (for SPA Serving)
-FRONTEND_DIST_DIR = BASE_DIR.parent / 'Frontend' / 'dist'
+# Static files locations
+STATIC_DIR = BASE_DIR / 'static'
 STATICFILES_DIRS = []
-if FRONTEND_DIST_DIR.exists():
-    STATICFILES_DIRS.append(FRONTEND_DIST_DIR)
+if STATIC_DIR.exists():
+    STATICFILES_DIRS.append(STATIC_DIR)
+
+LOGIN_URL = '/login/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 

@@ -75,6 +75,7 @@ def save_design(request):
 
         return Response({
             'status': 'saved',
+            'success': True,
             'design_id': design_id,
             'preview_url': f'/designs/{design_id}/preview',
         }, status=status.HTTP_201_CREATED)
