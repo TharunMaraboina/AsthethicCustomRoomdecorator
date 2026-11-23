@@ -154,6 +154,15 @@ client_url = os.getenv('CLIENT_URL')
 if client_url and client_url not in CORS_ALLOWED_ORIGINS:
     CORS_ALLOWED_ORIGINS.append(client_url)
 
+# CSRF Trusted Origins (required for Render HTTPS POST requests)
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.onrender.com',
+    'http://localhost:5000',
+    'http://127.0.0.1:5000',
+]
+if client_url and client_url not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append(client_url)
+
 # Django REST Framework
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
